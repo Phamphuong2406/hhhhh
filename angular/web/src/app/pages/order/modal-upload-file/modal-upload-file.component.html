@@ -1,0 +1,20 @@
+<div class="modal-title-box d-flex align-items-center justify-content-between mb-4">
+    <h4 class="mb-0 font-size-18">Gửi file điền sản phẩm</h4>
+    <div class="page-title-right">
+        <i class="fa fa-times close-modal-more-result font-size-18 " style="cursor: pointer;"
+            (click)="close()"></i>
+    </div>
+</div>
+<div class="form-wrap">
+    <div class="d-flex flex-column align-items-center justify-content-center w-100" style="height: 300px;" >
+        <input type="file" class="d-none" id="input-upload-file" (change)="onChangeInputUploadFileValue($event)" >
+        <button type="button" class="btn btn-sm btn-primary m-3 px-5" (click)="selectFile()">Chọn tệp</button>
+        <span class="file-name mb-4" *ngIf="fileName">{{fileName}}</span>
+
+        <a target="_self" href="./assets/files/file_upload_san_pham.xlsx" download="file_upload_san_pham.xlsx" class="pt-4">Tài file mẫu (.xlsx)</a>
+    </div>
+    <div class="d-flex w-100 justify-content-center mt-3 mb-3">
+        <button type="button" class="btn btn-primary ms-3 px-4" (click)="cancel()">Huỷ</button>
+        <button type="button" class="btn btn-outline-dark ms-3 px-4" (click)="submit()" >OK</button>
+    </div>
+</div>

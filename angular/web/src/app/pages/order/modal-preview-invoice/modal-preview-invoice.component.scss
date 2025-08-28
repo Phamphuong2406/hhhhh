@@ -1,0 +1,389 @@
+:host {
+  padding: 10px 15px;
+  font-size: 13px;
+  .invoice-detail-wrap {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+    .detail-box {
+      height: 70vh;
+      overflow: auto;
+      border: 2px solid #333;
+      border-bottom: none;
+      padding: 15px;
+      display: flex;
+      // &::before,
+      // &::after {
+      //   content: '';
+      //   display: block;
+      //   width: 10px;
+      //   height: 70vh;
+      //   background: red;
+      // }
+
+      .tab-content {
+        height: 100%;
+        width: 100%;
+        display: none;
+        &.show {
+          display: flex;
+          flex-direction: column;
+        }
+        &.invoice-tab {
+          width: 2000px;
+          .head-box {
+            width: 800px;
+            .title {
+              width: 100%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-size: 18px;
+              background: #eee;
+              padding: 5px;
+              font-weight: bold;
+              font-family: "Montserrat-Bold";
+              border: 1px solid #ddd;
+              border-bottom: none;
+            }
+            .invoice-info {
+              width: 100%;
+              .custom-table {
+                display: flex;
+                flex-direction: column;
+                border-top: 1px solid #ddd;
+                .custom-row {
+                  border-right: 1px solid #ddd;
+                  display: flex;
+                  .custom-cell {
+                    border-bottom: 1px solid #ddd;
+                    border-left: 1px solid #ddd;
+                    padding: 3px 10px;
+                    &--label {
+                      width: 18%;
+                    }
+                    &--value {
+                      width: 32%;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          .body-box {
+            width: 2100px;
+            .invoice-table {
+              width: 100%;
+              border-top: 1px solid #333;
+              .custom-head {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                .tr {
+                  .cell {
+                    font-family: "Montserrat-SemiBold";
+                  }
+                }
+              }
+
+              .tr {
+                display: flex;
+                width: 100%;
+                border-right: 1px solid #333;
+                &.bg-color-blue {
+                  background: #C0D5ED;
+                }
+                &.bg-color-orange {
+                  background: #f1b44c;
+                }
+                &.bg-color-yellow {
+                  background: #ffee8a;
+                }
+                .cell {
+                  padding: 1px 10px;
+                  border-bottom: 1px solid #333;
+                  border-left: 1px solid #333;
+                  text-align: center;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  &--parcel-code {
+                    width: 100px;
+                  }
+                  &--jan-name {
+                    width: 400px;
+                  }
+                  &--product-type {
+                    width: 150px;
+                  }
+                  &--origin {
+                    width: 120px;
+                  }
+                  &--quantity,
+                  &--category {
+                    width: 100px;
+                  }
+                  &--unit-price,
+                  &--amount {
+                    width: 149px;
+                  }
+                  &--jan-code {
+                    width: 200px;
+                  }
+                  &--sex {
+                    width: 100px;
+                  }
+                  &--description {
+                    width: 431px;
+                  }
+                }
+              }
+
+              .custom-body {
+                display: flex;
+                flex-direction: column;
+                .right {
+                  display: flex;
+                  flex-grow: 2;
+                  flex-direction: column;
+                  .product-item {
+                    width: 100%;
+                    display: flex;
+                  }
+                }
+                .left {
+                  .cell {
+                    height: 100%;
+                  }
+                }
+              }
+            }
+          }
+        }
+        &.dim-tab {
+          flex-direction: column;
+          align-items: flex-end;
+          width: 1074px;
+          .head-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            .title {
+              width: 100%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-size: 18px;
+              background: #eee;
+              padding: 5px;
+              font-weight: bold;
+              font-family: "Montserrat-Bold";
+              border: 1px solid #ddd;
+              margin-bottom: 15px;;
+            }
+            .dim-info {
+              width: 400px;
+              .custom-table {
+                display: flex;
+                flex-direction: column;
+                border-top: 1px solid #ddd;
+                .custom-row {
+                  border-right: 1px solid #ddd;
+                  display: flex;
+                  .custom-cell {
+                    border-bottom: 1px solid #ddd;
+                    border-left: 1px solid #ddd;
+                    padding: 3px 10px;
+                    &--label {
+                      width: 35%;
+                    }
+                    &--value {
+                      width: 65%;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          .body-box {
+            width: 1074px;
+            .dim-table {
+              width: 100%;
+              border-top: 1px solid #333;
+              .tr {
+                display: flex;
+                width: 100%;
+                border-right: 1px solid #333;
+                &.bg-color-blue {
+                  background: #C0D5ED;
+                }
+                &.bg-color-orange {
+                  background: #f1b44c;
+                }
+                &.bg-color-yellow {
+                  background: #ffee8a;
+                }
+                .cell {
+                  padding: 5px 10px;
+                  border-bottom: 1px solid #333;
+                  border-left: 1px solid #333;
+                  text-align: center;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  &--parcel-code {
+                    width: 15%;
+                  }
+                  &--volume {
+                    width: 40%;
+                    display: flex;
+                    flex-direction: column;
+                    padding: 0;
+
+                    .top {
+                      border-bottom: 1px solid #333;
+                      text-align: center;
+                      width: 100%;
+                    }
+                    .bottom {
+                      width: 100%;
+                      height: 100%;
+                      display: flex;
+                      .col-cell {
+                        width: 25%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        height: 100%;
+                        border-left: 1px solid #333;
+                        &:first-child {
+                          border-left: none;
+                        }
+                      }
+                    }
+                  }
+                  &--volume-weight,
+                  &--net-weight,
+                  &--gross-weight {
+                    width: 15%;
+                  }
+                }
+              }
+              .custom-head {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                .tr {
+                  .cell {
+                    font-family: "Montserrat-SemiBold";
+                  }
+                }
+              }
+            }
+          }
+        }
+        &.packing-list-tab {
+          width: 1800px;
+          .body-box {
+            width: 1800px;
+            .packing-list-table {
+              width: 100%;
+              border-top: 1px solid #333;
+              .tr {
+                display: flex;
+                width: 100%;
+                border-right: 1px solid #333;
+                &.bg-color-blue {
+                  background: #C0D5ED;
+                }
+                &.bg-color-orange {
+                  background: #f1b44c;
+                }
+                &.bg-color-yellow {
+                  background: #ffee8a;
+                }
+                .cell {
+                  padding: 5px 10px;
+                  border-bottom: 1px solid #333;
+                  border-left: 1px solid #333;
+                  text-align: center;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+
+                  &--stt,
+                  &--gross-weight,
+                  &--length,
+                  &--width,
+                  &--height,
+                  &--quantity,
+                  &--unit {
+                    width: 70px;
+                  }
+                  &--parcel-code,
+                  &--dw,
+                  &--volume {
+                    width: 120px;
+                  }
+                  &--commodity {
+                    width: 150px;
+                  }
+                  &--net-weight {
+                    width: 250px;
+                  }
+                  &--name{
+                    width: 550px;
+                  }
+                }
+              }
+              .custom-head {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                .tr {
+                  .cell {
+                    font-family: "Montserrat-SemiBold";
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .tabs {
+      width: 100%;
+      display: flex;
+      align-items: end;
+      border-top: 2px solid #333;
+      .tab-item {
+        width: 120px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+        top: -2px;
+        padding: 5px;
+        border: 2px solid #333;
+        border-top: none;
+        border-radius: 0 0 12px 12px;
+        font-weight: bold;
+        background: #eee;
+        border-left: none;
+        &:first-child {
+          border-left: 2px solid #333;
+        }
+        &.selected {
+          background: #fff;
+          //border: #50a5f1 2px solid;
+          border-top: #fff 2px solid;
+          //box-shadow: 0 0 2px 2px #ddd;
+          //color: #50a5f1;
+          cursor: none;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+}

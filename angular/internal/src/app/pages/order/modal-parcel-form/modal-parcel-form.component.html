@@ -1,0 +1,106 @@
+<div class="modal-title-box d-flex align-items-center justify-content-between mb-4">
+    <h4 class="mb-0 font-size-18">Thông tin kiện hàng</h4>
+    <div class="page-title-right">
+        <i class="fa fa-times close-modal-more-result font-size-18 " style="cursor: pointer;"
+            (click)="bsModalRef.hide()"></i>
+    </div>
+</div>
+<form [formGroup]="form" class=" custom-form-wrap" (keyup.enter)="_isEditForm? update(): save()">
+    <div class="row">
+        <div class="col-6">
+            <div class="form-control-wrap">
+                <label for="customerEnterParcelCode" class="form-label m-0">Mã kiện{{
+                    checkHasRequired(f.customerEnterParcelCode) ? "*": "" }}</label>
+                <div class="input-box">
+                    <input type="text" #inputParcelCode formControlName="customerEnterParcelCode" class=""
+                        [ngClass]="{ 'is-invalid': f.customerEnterParcelCode.errors && f.customerEnterParcelCode.errors.incorrect }" />
+                    <div *ngIf="f.customerEnterParcelCode.errors" class="invalid-mes">
+                        <div *ngIf="f.customerEnterParcelCode.errors.incorrect">
+                            {{f.customerEnterParcelCode.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="form-control-wrap">
+                <label for="parcelType" class="form-label m-0">Loại kiện{{ checkHasRequired(f.parcelType) ? "*": ""
+                    }}</label>
+                <div class="input-box">
+                    <ng-select [items]="parcelTypes" bindLabel="text"
+                        [ngClass]="{ 'is-invalid': f.parcelType.errors && f.parcelType.errors.incorrect }"
+                        bindValue="value" [clearable]="false" formControlName="parcelType">
+                    </ng-select>
+                    <div *ngIf="f.parcelType.errors" class="invalid-mes">
+                        <div *ngIf="f.parcelType.errors.incorrect">
+                            {{f.parcelType.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="form-control-wrap">
+                <label for="grossWeightKg" class="form-label m-0">Gross weight (kg)*</label>
+                <div class="input-box">
+                    <input type="number" formControlName="grossWeightKg" class=""
+                        [ngClass]="{ 'is-invalid': f.grossWeightKg.errors && f.grossWeightKg.errors.incorrect }" />
+                    <div *ngIf="f.grossWeightKg.errors" class="invalid-mes">
+                        <div *ngIf="f.grossWeightKg.errors.incorrect">
+                            {{f.grossWeightKg.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-control-wrap">
+                <label for="lengthCm" class="form-label m-0">Dài (cm)*</label>
+                <div class="input-box">
+                    <input type="number" formControlName="lengthCm" class=""
+                        [ngClass]="{ 'is-invalid': f.lengthCm.errors && f.lengthCm.errors.incorrect }" />
+                    <div *ngIf="f.lengthCm.errors" class="invalid-mes">
+                        <div *ngIf="f.lengthCm.errors.incorrect">
+                            {{f.lengthCm.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-control-wrap">
+                <label for="widthCm" class="form-label m-0">Rộng (cm)*</label>
+                <div class="input-box">
+                    <input type="number" formControlName="widthCm" class=""
+                        [ngClass]="{ 'is-invalid': f.widthCm.errors && f.widthCm.errors.incorrect }" />
+                    <div *ngIf="f.widthCm.errors" class="invalid-mes">
+                        <div *ngIf="f.widthCm.errors.incorrect">
+                            {{f.widthCm.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-control-wrap">
+                <label for="heightCm" class="form-label m-0">Cao (cm)*</label>
+                <div class="input-box">
+                    <input type="number" formControlName="heightCm" class=""
+                        [ngClass]="{ 'is-invalid': f.heightCm.errors && f.heightCm.errors.incorrect }" />
+                    <div *ngIf="f.heightCm.errors" class="invalid-mes">
+                        <div *ngIf="f.heightCm.errors.incorrect">
+                            {{f.heightCm.errors.mes}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="w-100 d-flex justify-content-center">
+    <button class="btn btn-sm btn-outline-dark m-2" (click)="bsModalRef.hide()" style="width: 100px">Huỷ</button>
+    <button *ngIf="_isEditForm; else createBtn" class="btn btn-sm btn-primary m-2" [disabled]="parcelInfo && !parcelInfo.canUpdate" style="width: 100px" (click)="update()">Lưu</button>
+    <ng-template #createBtn>
+        <button class="btn btn-sm btn-primary m-2" style="width: 100px" (click)="save()">Thêm</button>
+    </ng-template>
+</div>

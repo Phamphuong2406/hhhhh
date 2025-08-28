@@ -1,0 +1,34 @@
+// 
+// _table.scss
+// 
+
+.table {
+  th {
+      font-weight: $font-weight-bold;
+  }
+}
+
+.table-dark>:not(:last-child)>:last-child>*{
+  border-bottom-color:  $table-dark-border-color;
+}
+
+
+.table-bordered {
+  border: $table-border-width solid $table-border-color;
+}
+
+.table-nowrap {
+  th, td {
+    white-space: nowrap;
+  }
+}
+
+.table>:not(:first-child) {
+    border-top: 0;
+}
+tr:first-child{
+  .dropdown-menu{
+    transform: translate(-60%,-90%) !important;
+    animation-duration: 0.3s !important;
+  }
+}

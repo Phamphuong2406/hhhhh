@@ -1,0 +1,300 @@
+<div class="modal-title-box d-flex align-items-center justify-content-between mb-2">
+    <h4 class="mb-0 font-size-18 text-uppercase"></h4>
+    <div class="page-title-right">
+        <i class="fa fa-times close-modal-more-result font-size-18 " style="cursor: pointer;"
+            (click)="closeModal()"></i>
+    </div>
+</div>
+<div class="invoice-detail-wrap">
+    <div class="detail-box">
+        <div class="tab-content invoice-tab" [ngClass]="tabs[0].selected ? 'show': ''">
+            <ng-container *ngIf="shipmentInfo">
+                <div class="head-box mb-3">
+                    <div class="title">INVOICE</div>
+                    <div class="invoice-info">
+                        <div class="custom-table">
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">SHIPPER:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.deliveryServiceName}}</div>
+                                <div class="custom-cell custom-cell--label">Invoice No:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.invoiceCode}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">ADD:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.deliveryAddress}}</div>
+                                <div class="custom-cell custom-cell--label">DATE:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.createdAt | date : 'dd/MM/yyyy'}} </div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">TEL:</div>
+                                <div class="custom-cell custom-cell--value">{{ shipmentInfo.deliveryServiceNumber }}
+                                </div>
+                                <div class="custom-cell custom-cell--label">On or About:</div>
+                                <div class="custom-cell custom-cell--value"></div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">Tax ID:</div>
+                                <div class="custom-cell custom-cell--value">{{ shipmentInfo.deliveryServiceTaxCode }}
+                                </div>
+                                <div class="custom-cell custom-cell--label">From:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.pod}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">CONSIGNEE:</div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">To:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.poa}}</div>
+                               
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">ADD:</div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">Term of payment:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.termOfPayment}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">ZIP CODE:</div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">Shipping term:</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.shippingTerm }}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label"></div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">Volume(m3):</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.totalVolume | number: '0.2-2'}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label"></div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">BL description</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.description}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label"></div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">Shipped via</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.shippedVia}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label"></div>
+                                <div class="custom-cell custom-cell--value"></div>
+                                <div class="custom-cell custom-cell--label">Remarks</div>
+                                <div class="custom-cell custom-cell--value">{{shipmentInfo.remarks}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body-box">
+                    <div class="invoice-table">
+                        <div class="custom-head">
+                            <div class="tr bg-color-blue">
+                                <div class="cell cell--parcel-code">PACKAGE*</div>
+                                <div class="cell cell--jan-name">NAME OF PRODUCT (JPN)</div>
+                                <div class="cell cell--product-type">TYPE OF PRODUCT</div>
+                                <div class="cell cell--origin">ORIGIN</div>
+                                <div class="cell cell--quantity">QUANTITY*</div>
+                                <div class="cell cell--unit-price">UNIT PRICE* (JPY) </div>
+                                <div class="cell cell--amount">IN AMOUNT (JPY) </div>
+                                <div class="cell cell--jan-code ">JANCODE*</div>
+                                <div class="cell cell--category">MARTERIAL</div>
+                                <div class="cell cell--sex">GENDER</div>
+                                <div class="cell cell--description">DESCRIPTION OF GOODS</div>
+                            </div>
+                        </div>
+                        <div class="custom-body">
+                            <ng-container *ngIf="shipmentInfo && shipmentInfo.parcels">
+                                <div class="tr" *ngFor="let parcel of shipmentInfo.parcels">
+                                    <div class="left">
+                                        <div class="cell cell--parcel-code">{{parcel.customerEnterParcelCode}}</div>
+                                    </div>
+                                    <div class="right">
+                                        <ng-container *ngIf="parcel.products && parcel.products.length > 0">
+                                            <div class="product-item" *ngFor="let p of parcel.products">
+                                                <div class="cell cell--jan-name">{{p.janProductName}}</div>
+                                                <div class="cell cell--product-type">{{p.categoryName}}</div>
+                                                <div class="cell cell--origin">{{p.countryOfOrigin}}</div>
+                                                <div class="cell cell--quantity">{{p.quantity}}</div>
+                                                <div class="cell cell--unit-price justify-content-between">
+                                                    <span>¥</span>{{p.unitPriceJpy | number}}
+                                                </div>
+                                                <div class="cell cell--amount justify-content-between">
+                                                    <span>¥</span>{{p.unitPriceJpy * p.quantity | number}}
+                                                </div>
+                                                <div class="cell cell--jan-code ">{{p.janCode}}</div>
+                                                <div class="cell cell--category">{{p.material}}</div>
+                                                <div class="cell cell--sex">{{p.gender}}</div>
+                                                <div class="cell cell--description">{{p.description}}</div>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                </div>
+
+                            </ng-container>
+                            <div class="tr bg-color-yellow">
+                                <div class="cell cell--parcel-code"></div>
+                                <div class="cell cell--jan-name">TOTAL</div>
+                                <div class="cell cell--product-type"></div>
+                                <div class="cell cell--origin"></div>
+                                <div class="cell cell--quantity">{{shipmentInfo.quantityOfProducts| number}}</div>
+                                <div class="cell cell--unit-price"></div>
+                                <div class="cell cell--amount justify-content-between"><span>¥</span>{{totalAmount | number}}</div>
+                                <div class="cell cell--jan-code "></div>
+                                <div class="cell cell--category"></div>
+                                <div class="cell cell--sex"></div>
+                                <div class="cell cell--description"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+        <div class="tab-content packing-list-tab" [ngClass]="tabs[1].selected ? 'show': ''">
+            <ng-container *ngIf="shipmentInfo && shipmentInfo.parcels">
+                <div class="body-box">
+                    <div class="packing-list-table">
+                        <div class="custom-head">
+                            <div class="tr bg-color-blue">
+                                <div class="cell cell--stt">No.</div>
+                                <div class="cell cell--parcel-code">Package*</div>
+                                <div class="cell cell--net-weight">NW<br />(kg)</div>
+                                <div class="cell cell--gross-weight">GW*<br />(kg)</div>
+                                <div class="cell cell--length">Length*<br />(cm)</div>
+                                <div class="cell cell--width">Width*<br />(cm)</div>
+                                <div class="cell cell--height">Height*<br />(cm)</div>
+                                <div class="cell cell--dw">DW<br />(kg)</div>
+                                <div class="cell cell--volume">Volume<br />(m3)</div>
+                                <div class="cell cell--commodity">Commodity</div>
+                                <div class="cell cell--name">Item name</div>
+                                <div class="cell cell--quantity">Quantity</div>
+                                <div class="cell cell--unit">Unit</div>
+                            </div>
+                           
+                        </div>
+                        <div class="custom-body">
+                            <div class="tr" *ngFor="let p of products; index as i">
+                                <div class="cell cell--stt">{{i + 1}}</div>
+                                <div class="cell cell--parcel-code">{{p.parcelCode}}</div>
+                                <div class="cell cell--net-weight">{{p.grossWeightKg | number: '0.1-1'}}</div>
+                                <div class="cell cell--gross-weight">{{p.grossWeightKg | number: '0.1-1'}}</div>
+                                <div class="cell cell--length">{{p.lengthCm | number: '0.0-0'}}</div>
+                                <div class="cell cell--width">{{p.widthCm | number: '0.0-0'}}</div>
+                                <div class="cell cell--height">{{p.heightCm | number: '0.0-0'}}</div>
+                                <div class="cell cell--dw">{{p.dwWeightKg | number: '0.1-1'}}</div>
+                                <div class="cell cell--volume">{{p.volumeM3 | number: '0.2-2'}}</div>
+                                <div class="cell cell--commodity"></div>
+                                <div class="cell cell--name">{{p.janProductName}}</div>
+                                <div class="cell cell--quantity">{{p.quantity | number }}</div>
+                                <div class="cell cell--unit"></div>
+                            </div>
+                            <div class="tr bg-color-yellow" >
+                                <div class="cell cell--stt"></div>
+                                <div class="cell cell--parcel-code">TOTAL</div>
+                                <div class="cell cell--net-weight"></div>
+                                <div class="cell cell--gross-weight">{{shipmentInfo.totalGrossWeight | number: '0.1-1'}}</div>
+                                <div class="cell cell--length"></div>
+                                <div class="cell cell--width"></div>
+                                <div class="cell cell--height"></div>
+                                <div class="cell cell--dw">{{shipmentInfo.totalDwWeightKg | number: '0.1-1'}}</div>
+                                <div class="cell cell--volume">{{shipmentInfo.totalVolume | number: '0.2-2'}}</div>
+                                <div class="cell cell--commodity"></div>
+                                <div class="cell cell--name"></div>
+                                <div class="cell cell--quantity"></div>
+                                <div class="cell cell--unit"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </ng-container>
+        </div>
+        <div class="tab-content dim-tab" [ngClass]="tabs[2].selected ? 'show': ''">
+            <ng-container *ngIf="shipmentInfo && shipmentInfo.parcels">
+                <div class="head-box mb-3">
+                    <div class="title">DIM</div>
+                    <div class="dim-info">
+                        <div class="custom-table">
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">TTL CTNS:</div>
+                                <div class="custom-cell custom-cell--value text-end">{{shipmentInfo.parcels.length | number}}
+                                </div>
+                            </div>
+
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">TTL M3:</div>
+                                <div class="custom-cell custom-cell--value text-end">{{shipmentInfo.totalVolume | number: '0.2-2'}}</div>
+                            </div>
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">TTL V/W:</div>
+                                <div class="custom-cell custom-cell--value text-end">{{shipmentInfo.totalDwWeightKg | number: '0.2-2'}}
+                                </div>
+                            </div>
+
+                            <div class="custom-row">
+                                <div class="custom-cell custom-cell--label">TTL G/W:</div>
+                                <div class="custom-cell custom-cell--value text-end">{{shipmentInfo.totalGrossWeight | number: '0.2-2'}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="body-box">
+                    <div class="dim-table">
+                        <div class="custom-head">
+                            <div class="tr bg-color-blue">
+                                <div class="cell cell--parcel-code">Package</div>
+                                <div class="cell cell--volume">
+                                    <div class="top">Dimensions(cm)</div>
+                                    <div class="bottom">
+                                        <div class="col-cell">Length</div>
+                                        <div class="col-cell">Width</div>
+                                        <div class="col-cell">Height</div>
+                                        <div class="col-cell">Quantity</div>
+                                    </div>
+                                </div>
+                                <div class="cell cell--volume-weight">Volumn <br/>(M3)</div>
+                                <div class="cell cell--gross-weight">Gross weight <br />
+                                    (KG)</div>
+                                <div class="cell cell--net-weight">Volume weight<br />
+                                    (KG)</div>
+                            </div>
+                           
+                        </div>
+                        <div class="custom-body">
+                            <div class="tr" *ngFor="let parcel of shipmentInfo.parcels">
+                                <div class="cell cell--parcel-code">{{parcel.customerEnterParcelCode}}</div>
+                                <div class="cell cell--volume">
+                                    <div class="bottom">
+                                        <div class="col-cell">{{parcel.lengthCm| number}}</div>
+                                        <div class="col-cell">{{parcel.widthCm | number}}</div>
+                                        <div class="col-cell">{{parcel.heightCm | number}}</div>
+                                        <div class="col-cell">{{parcel.quantityOfProducts | number }}</div>
+                                    </div>
+                                </div>
+                                <div class="cell cell--volume-weight">{{parcel.volumeM3 | number: '0.2-2'}}</div>
+                                <div class="cell cell--gross-weight">{{parcel.grossWeightKg | number: '0.2-2'}}</div>
+                                <div class="cell cell--net-weight">{{parcel.dwWeightKg | number: '0.2-2'}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+    <div class="tabs">
+        <div *ngFor="let tab of tabs" class="tab-item" [ngClass]="tab.selected ? 'selected': ''"
+            (click)="selectTab(tab.id)">{{tab.name}}</div>
+
+    </div>
+
+</div>
+
+<div class="w-100 d-flex justify-content-center align-items-center">
+    <button class="btn  btn-outline-dark m-3" style="width: 120px;" (click)="closeModal()" >Đóng</button>
+    <button class="btn btn-primary m-3" style="width: 230px;" (click)="downloadFileInvoice()">Tải invoice</button>
+    <!-- <button class="btn  btn-primary m-3" style="width: 230px;" *ngIf="shipmentInfo && shipmentInfo.canTransferToCS" (click)="submit()" >Truyền Invoice</button> -->
+</div>

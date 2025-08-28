@@ -1,0 +1,786 @@
+<div class="card">
+  <div class="card-body">
+    <div
+      class="page-title-box d-flex align-items-center justify-content-between"
+    >
+      <h4 class="mb-0 font-size-18">
+        <a href="/quan-ly-don-hang"
+          ><img
+            class="icon-turn-back"
+            src="./assets/images/icon/right-arrow.png"
+            alt="" /></a
+        >Quản lý đơn hàng
+      </h4>
+      <div class="page-title-right">
+        <button
+          type="button"
+          class="btn-download-delivery-note btn-delete-invoince"
+          (click)="callServiceDownloadDeliveryNote()"
+        >
+          Tải Phiếu giao hàng
+        </button>
+
+        <button
+          type="button"
+          class="btn-delete-invoince"
+          [disabled]="shipmentInfo && !shipmentInfo.canDelete"
+          (click)="deleteInvoice()"
+        >
+          Xoá Invoice
+        </button>
+      </div>
+    </div>
+    <div class="invoice-detail-box custom-form-wrap mb-5">
+      <form [formGroup]="shipmentForm">
+        <div class="row">
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="shipmentCode" class="form-label m-0"
+                >Số lô hàng</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="shipmentCode"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.shipmentCode.errors && f.shipmentCode.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.shipmentCode.errors" class="invalid-mes">
+                  <div *ngIf="f.shipmentCode.errors.incorrect">
+                    {{ f.shipmentCode.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="invoiceCode" class="form-label m-0"
+                >Mã Invoice{{
+                  checkHasRequired(f.invoiceCode) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="invoiceCode"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.invoiceCode.errors && f.invoiceCode.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.invoiceCode.errors" class="invalid-mes">
+                  <div *ngIf="f.invoiceCode.errors.incorrect">
+                    {{ f.invoiceCode.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="handoverDate" class="form-label m-0"
+                >Ngày bàn giao tại hub{{
+                  checkHasRequired(f.handoverDate) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  class="form-control date"
+                  [ngClass]="{
+                    'is-invalid':
+                      f.handoverDate.errors && f.handoverDate.errors.incorrect
+                  }"
+                  formControlName="handoverDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  placeholder="dd/mm/yyyy"
+                  (click)="hidden = !hidden"
+                  name="daterange"
+                  autocomplete="off"
+                  bsDatepicker
+                />
+                <i class="datepicker-icon far fa-calendar-alt"></i>
+                <div *ngIf="f.handoverDate.errors" class="invalid-mes">
+                  <div *ngIf="f.handoverDate.errors.incorrect">
+                    {{ f.handoverDate.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="createInvoiceDate" class="form-label m-0"
+                >Ngày lập Invoice{{
+                  checkHasRequired(f.createInvoiceDate) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  class="form-control date"
+                  [ngClass]="{
+                    'is-invalid':
+                      f.createInvoiceDate.errors &&
+                      f.createInvoiceDate.errors.incorrect
+                  }"
+                  formControlName="createInvoiceDate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                  placeholder="dd/mm/yyyy"
+                  (click)="hidden = !hidden"
+                  name="daterange"
+                  autocomplete="off"
+                  bsDatepicker
+                />
+                <i class="datepicker-icon far fa-calendar-alt"></i>
+                <div *ngIf="f.createInvoiceDate.errors" class="invalid-mes">
+                  <div *ngIf="f.createInvoiceDate.errors.incorrect">
+                    {{ f.createInvoiceDate.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="POD" class="form-label m-0"
+                >POD{{ checkHasRequired(f.POD) ? "*" : "" }}</label
+              >
+              <div class="input-box">
+                <ng-select
+                  [items]="airportTypes"
+                  bindLabel="text"
+                  [ngClass]="{
+                    'is-invalid': f.POD.errors && f.POD.errors.incorrect
+                  }"
+                  bindValue="value"
+                  [clearable]="false"
+                  formControlName="POD"
+                >
+                </ng-select>
+                <div *ngIf="f.POD.errors" class="invalid-mes">
+                  <div *ngIf="f.POD.errors.incorrect">
+                    {{ f.POD.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="POA" class="form-label m-0"
+                >POA{{ checkHasRequired(f.POA) ? "*" : "" }}</label
+              >
+              <div class="input-box">
+                <ng-select
+                  [items]="airportTypes"
+                  bindLabel="text"
+                  [ngClass]="{
+                    'is-invalid': f.POA.errors && f.POA.errors.incorrect
+                  }"
+                  bindValue="value"
+                  [clearable]="false"
+                  formControlName="POA"
+                >
+                </ng-select>
+                <div *ngIf="f.POA.errors" class="invalid-mes">
+                  <div *ngIf="f.POA.errors.incorrect">
+                    {{ f.POA.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="shippingTerm" class="form-label m-0"
+                >Điều kiện vận chuyển{{
+                  checkHasRequired(f.shippingTerm) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <ng-select
+                  [items]="shippingTermTypes"
+                  bindLabel="text"
+                  bindValue="value"
+                  [clearable]="false"
+                  [ngClass]="{
+                    'is-invalid':
+                      f.shippingTerm.errors && f.shippingTerm.errors.incorrect
+                  }"
+                  formControlName="shippingTerm"
+                >
+                </ng-select>
+                <div *ngIf="f.shippingTerm.errors" class="invalid-mes">
+                  <div *ngIf="f.shippingTerm.errors.incorrect">
+                    {{ f.shippingTerm.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="termOfPayment" class="form-label m-0"
+                >Phương thức thanh toán{{
+                  checkHasRequired(f.termOfPayment) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  class=""
+                  list="datalistPaymentTermOptions"
+                  id="termOfPaymentDataId"
+                  formControlName="termOfPayment"
+                  placeholder="Nhập phương thức thanh toán"
+                />
+                <datalist id="datalistPaymentTermOptions">
+                  <option
+                    *ngFor="let data of termOfPaymentTypes"
+                    [value]="data"
+                  ></option>
+                </datalist>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="deliveryServiceName" class="form-label m-0"
+                >Shipper{{
+                  checkHasRequired(f.deliveryServiceName) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="deliveryServiceName"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.deliveryServiceName.errors &&
+                      f.deliveryServiceName.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.deliveryServiceName.errors" class="invalid-mes">
+                  <div *ngIf="f.deliveryServiceName.errors.incorrect">
+                    {{ f.deliveryServiceName.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="deliveryAddress" class="form-label m-0"
+                >Địa chỉ Shipper{{
+                  checkHasRequired(f.deliveryAddress) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="deliveryAddress"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.deliveryAddress.errors &&
+                      f.deliveryAddress.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.deliveryAddress.errors" class="invalid-mes">
+                  <div *ngIf="f.deliveryAddress.errors.incorrect">
+                    {{ f.deliveryAddress.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="deliveryServiceNumber" class="form-label m-0"
+                >Số điện thoại Shipper{{
+                  checkHasRequired(f.deliveryServiceNumber) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="deliveryServiceNumber"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.deliveryServiceNumber.errors &&
+                      f.deliveryServiceNumber.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.deliveryServiceNumber.errors" class="invalid-mes">
+                  <div *ngIf="f.deliveryServiceNumber.errors.incorrect">
+                    {{ f.deliveryServiceNumber.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="deliveryServiceTaxCode" class="form-label m-0"
+                >MST doanh nghiệp Shipper{{
+                  checkHasRequired(f.deliveryServiceTaxCode) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="deliveryServiceTaxCode"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.deliveryServiceTaxCode.errors &&
+                      f.deliveryServiceTaxCode.errors.incorrect
+                  }"
+                />
+                <div
+                  *ngIf="f.deliveryServiceTaxCode.errors"
+                  class="invalid-mes"
+                >
+                  <div *ngIf="f.deliveryServiceTaxCode.errors.incorrect">
+                    {{ f.deliveryServiceTaxCode.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="description" class="form-label m-0"
+                >Mô tả B/L{{
+                  checkHasRequired(f.description) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="description"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.description.errors && f.description.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.description.errors" class="invalid-mes">
+                  <div *ngIf="f.description.errors.incorrect">
+                    {{ f.description.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="shippedVia" class="form-label m-0"
+                >Shipped Via{{
+                  checkHasRequired(f.shippedVia) ? "*" : ""
+                }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="shippedVia"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid':
+                      f.shippedVia.errors && f.shippedVia.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.shippedVia.errors" class="invalid-mes">
+                  <div *ngIf="f.shippedVia.errors.incorrect">
+                    {{ f.shippedVia.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="remarks" class="form-label m-0"
+                >Remarks{{ checkHasRequired(f.remarks) ? "*" : "" }}</label
+              >
+              <div class="input-box">
+                <input
+                  type="text"
+                  formControlName="remarks"
+                  class=""
+                  [ngClass]="{
+                    'is-invalid': f.remarks.errors && f.remarks.errors.incorrect
+                  }"
+                />
+                <div *ngIf="f.remarks.errors" class="invalid-mes">
+                  <div *ngIf="f.remarks.errors.incorrect">
+                    {{ f.remarks.errors.mes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-3 col-6">
+            <div class="form-control-wrap">
+              <label for="serviceType" class="form-label m-0">Trị giá</label>
+              <div class="input-box">
+                <input class="" type="text" formControlName="totalPriceJpy" />
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="row">
+              <div class="col-xxl-3 col-6">
+                <div class="form-control-wrap">
+                  <label for="serviceType" class="form-label m-0"
+                    >GW (Kg)</label
+                  >
+                  <div class="input-box">
+                    <input class="" type="text" formControlName="grossWeight" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-xxl-3 col-6">
+                <div class="form-control-wrap">
+                  <label for="serviceType" class="form-label m-0"
+                    >DW (Kg)</label
+                  >
+                  <div class="input-box">
+                    <input
+                      class=""
+                      type="text"
+                      formControlName="totalDwWeightKg"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="col-xxl-3 col-6">
+                <div class="form-control-wrap">
+                  <label for="serviceType" class="form-label m-0"
+                    >Thể tích (m3)</label
+                  >
+                  <div class="input-box">
+                    <input class="" type="text" formControlName="totalVolumn" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-xxl-3 col-12">
+                <div
+                  class="d-flex h-100 justify-content-end align-items-center"
+                >
+                  <input
+                    type="checkbox"
+                    formControlName="exportCertificate"
+                    (change)="onChangeExportCertificate()"
+                  />
+                  <label
+                    class="m-0 text-primary"
+                    style="padding-left: 15px"
+                    for=""
+                    >Chứng nhận xuất khẩu</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 text-center" *ngIf="!isEditForm">
+            <div
+              class="btn btn-sm btn-primary"
+              style="width: 150px"
+              (click)="createShipment()"
+            >
+              Tiếp theo
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<ng-container *ngIf="isEditForm">
+  <div class="card">
+    <div class="card-body">
+      <div
+        class="page-title-box d-flex align-items-center justify-content-between"
+      >
+        <h4 class="mb-0 font-size-18">Thông tin kiện hàng</h4>
+      </div>
+
+      <div class="package-search-box mb-3">
+        <div class="search-box">
+          <div class="custom-input-box">
+            <input
+              type="search"
+              class="form-control"
+              id="searchInput"
+              placeholder="Nhập mã kiện để tìm kiếm"
+            />
+            <img
+              src="./assets/images/icon/search.png"
+              class="input-icon icon-btn"
+              alt=""
+            />
+          </div>
+        </div>
+        <div
+          class="d-flex h-100 justify-content-between align-items-center actions"
+        >
+          <button
+            class="btn btn-sm btn-outline-dark"
+            [disabled]="selectedParcelIds.length <= 0"
+            (click)="removeManyParcel()"
+          >
+            Xoá
+          </button>
+          <button
+            class="btn btn-sm btn-outline-dark"
+            [disabled]="selectedParcelIds.length <= 0"
+            (click)="openModalChangeInv()"
+          >
+            Đổi Inv
+          </button>
+          <button
+            class="btn btn-sm btn-outline-dark"
+            [disabled]="shipmentInfo && !shipmentInfo.canUpdate"
+            (click)="openModalCreateParcel()"
+          >
+            Thêm kiện
+          </button>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <div class="table-responsive">
+          <table
+            class="table align-middle dt-responsive nowrap w-100 table-check table-edits"
+            id="job-list"
+          >
+            <thead class="table-light">
+              <tr>
+                <th scope="col">
+                  <div
+                    class="table-input-checkbox text-center align-middle input-select-all"
+                  >
+                    <input
+                      type="checkbox"
+                      (change)="selectAllParacel($event)"
+                      [checked]="checkAll"
+                    />
+                  </div>
+                </th>
+                <th scope="col" class="align-middle">Mã Kiện</th>
+                <th scope="col" class="align-middle">Loại kiện</th>
+                <th scope="col" class="text-end align-middle">GW<br />(kg)</th>
+                <th scope="col" class="text-end align-middle">DW<br />(kg)</th>
+                <th scope="col" class="text-end align-middle">Dài<br />(cm)</th>
+                <th scope="col" class="text-end align-middle">
+                  Rộng<br />(cm)
+                </th>
+                <th scope="col" class="text-end align-middle">Cao<br />(cm)</th>
+                <th scope="col" class="text-end align-middle">
+                  Thể tích<br />(m3)
+                </th>
+                <th scope="col" class="text-end align-middle">Số Link SP</th>
+                <th scope="col" class="text-end align-middle">Số lượng SP</th>
+                <th scope="col" class="text-end align-middle">Trị giá</th>
+                <th scope="col" [width]="180"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="list && list.length > 0; else noData">
+                <tr
+                  *ngFor="let data of list; index as i"
+                  (dblclick)="viewParcelDetail(data.parcelCode)"
+                  [ngClass]="data.dataInvalid ? 'invalid-parcel' : ''"
+                >
+                  <td class="text-center" [width]="50">
+                    <div class="table-input-checkbox">
+                      <input
+                        type="checkbox"
+                        [disabled]="!data.canDelete"
+                        (change)="selectParcelChange($event, data.parcelCode)"
+                        [checked]="
+                          data.canDelete ? allIsSelect : data.canDelete
+                        "
+                      />
+                    </div>
+                  </td>
+                  <td class="font-montserrat-bold">
+                    {{ data.customerEnterParcelCode }}
+                  </td>
+                  <td>{{ data.parcelTypeName }}</td>
+                  <td class="text-end">
+                    {{ data.grossWeightKg | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.dwWeightKg | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.lengthCm | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.widthCm | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.heightCm | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.volumeM3 | number : "0.2-2" }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.productLinksCount | number }}
+                  </td>
+                  <td class="text-end">
+                    {{ data.quantityOfProducts | number }}
+                  </td>
+                  <td class="text-end">{{ data.totalPriceJpy | number }}</td>
+                  <td class="text-end">
+                    <div class="dropdown">
+                      <button
+                        class="btn btn-outline-dark btn-sm dropdown-toggle"
+                        type="button"
+                        id="dropdownMenuButton{{ i }}"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                      >
+                        Thao tác
+                        <i class="ms-1 fas fa-caret-down"></i>
+                      </button>
+                      <ul
+                        class="dropdown-menu"
+                        aria-labelledby="dropdownMenuButton{{ i }}"
+                      >
+                        <li>
+                          <button
+                            (click)="openModalUpdateParcel(data.parcelCode)"
+                            class="dropdown-item"
+                          >
+                            Sửa
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            (click)="openModalAddProduct(data)"
+                            class="dropdown-item"
+                          >
+                            Thêm SP
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            (click)="openModalDuplicateParcel(data)"
+                            class="dropdown-item"
+                          >
+                            Copy
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+
+              <ng-template #noData>
+                <tr>
+                  <td colspan="13" class="text-center">
+                    <span class="font-italic" style="font-style: italic"
+                      >Chưa có dữ liệu</span
+                    >
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="shippingAddress.length > 0">
+    <div class="card">
+      <div class="card-body">
+        <div
+          style="padding-bottom: 0"
+          class="page-title-box d-flex align-items-center"
+        >
+          <h4 class="mb-0 font-size-18">Thông tin giao phát</h4>
+          <div
+            class="info-edit"
+            style="width: 20px; margin-left: 10px; cursor: pointer"
+          >
+            <a (click)="openModalChooseAddressForInv()"
+              ><img
+                style="width: 100%"
+                class="icon"
+                src="./assets/images/icon/edit-text.png"
+                alt=""
+                class="btn-select-address"
+            /></a>
+          </div>
+        </div>
+        <div class="col-12">
+          <div
+            style="border-bottom: 1px solid #eff2f7; padding-top: 15px"
+            class="shipping-address-info d-flex justify-content-between align-items-center"
+            *ngFor="let data of shippingAddress"
+          >
+            <div class="info-detail">
+              <span
+                style="font-weight: 600; font-size: 14px"
+                *ngIf="data.customerEnterParcelCode"
+              >
+                {{ data.customerEnterParcelCode.join(", ") }}
+              </span>
+              <p class="mb-2 font-size-14">{{ data.recipientName }}</p>
+              <p class="mb-2 font-size-14">{{ data.recipientPhoneNumber }}</p>
+              <p class="mb-2 font-size-14">{{ data.recipientAddress }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="col-12 text-center mb-5">
+    <button
+      class="btn btn-sm btn-primary m-3"
+      style="width: 150px"
+      *ngIf="shipmentInfo && shipmentInfo.canUpdate"
+      (click)="updateShipment()"
+    >
+      Lưu thông tin
+    </button>
+    <button
+      class="btn btn-sm btn-primary m-3"
+      style="width: 150px"
+      *ngIf="
+        shipmentInfo && shipmentInfo.canTransferToCS;
+        else btnPreviewInvoice
+      "
+      (click)="transferShipment()"
+    >
+      Truyền invoice
+    </button>
+    <ng-template #btnPreviewInvoice>
+      <button
+        class="btn btn-sm btn-primary m-3"
+        style="width: 150px"
+        (click)="openModalPreviewInvoice()"
+      >
+        Xem invoice
+      </button>
+    </ng-template>
+  </div>
+</ng-container>

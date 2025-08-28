@@ -1,0 +1,50 @@
+.account-pages {
+  .title-register-custom {
+    font-size: 26px;
+    margin-bottom: 0;
+  }
+  .login-form {
+    display: flex;
+    width: 400px;
+    overflow: hidden;
+    .forms {
+      display: flex;
+      width: 800px;
+      transition: 0.5s ease-in-out;
+    }
+    .get-otp-form {
+      width: 400px;
+      flex: 0 0 400px;
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
+      form {
+        width: 100%;
+      }
+    }
+    .confirm-otp-form {
+      width: 400px;
+      flex: 0 0 400px;
+      padding: 0 5px;
+    }
+    &.show-confirm-form {
+      .forms {
+        position: relative;
+        transform: translate(-50%, 0);
+        .note {
+          font-family: "Montserrat", sans-serif;
+          font-weight: 100;
+          font-size: 11px;
+          color: #757575;
+          strong {
+            color: #000;
+            font-size: 12px;
+          }
+        }
+        .btn-back-form {
+          margin-right: 20px;
+        }
+      }
+    }
+  }
+}

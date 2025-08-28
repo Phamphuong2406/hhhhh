@@ -1,0 +1,81 @@
+<div class="page-title-box d-flex align-items-center justify-content-between">
+    <h4 class="mb-0 font-size-18">Từ khóa thiết bị chứa pin</h4>
+    <div class="page-title-right">
+        <a (click)="openModalAddKey()" class="btn-create-invoice btn btn-sm btn-primary">Thêm mới từ khóa</a>
+    </div>
+</div>
+
+<div class="search-box">
+    <div class="row mb-3">
+        <div class="col-3">
+            <div class="custom-input-box">
+                <input type="search" class="form-control" [(ngModel)]="service.searchTerm" id="searchInput" placeholder="Nhập từ khóa để tìm kiếm" />
+                <img src="./assets/images/icon/search.png" class="input-icon icon-btn" alt="">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="search-box-acitons mb-3">
+            <button type="button" class="btn btn-sm btn-outline-dark" (click)="removeManyKeyword()" style="width: 50px;">Xoá</button>
+        </div>
+    </div>
+</div>
+<div class="table-box" >
+    <div class="table-responsive" style="min-height: 500px;">
+        <table class="table align-middle dt-responsive nowrap w-100 table-check table-edits" id="job-list">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">
+                        <div class="table-input-checkbox input-select-all">
+                        </div>
+                    </th>
+                    <th scope="col">Từ khóa</th>
+                    <th scope="col">Ngày tạo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="lists && lists.length > 0; else noData">
+                    <tr *ngFor="let data of lists">
+                        <td class="text-center" [width]="50">
+                            <div class="table-input-checkbox ">
+                                <input type="checkbox" [disabled]="!data.canDelete" (change)="selectKeywordChange($event, data.keyword)">
+                            </div>
+                        </td>
+                        <td class="font-montserrat-bold">{{data.keyword}}</td>
+                        <td [width]="150">
+                            {{ data.creationTime | date : "hh:mm - dd/MM/yyyy" }}
+                        </td>
+                    </tr> 
+                </ng-container>
+                <ng-template #noData>
+                    <tr>
+                       <td colspan="13" class="text-center"><span class="font-italic" style="font-style: italic;">Chưa có dữ liệu</span></td> 
+                    </tr>
+                </ng-template>
+            </tbody>
+        </table>
+    </div>
+    <div class="row justify-content-between align-items-center">
+        <div class="col-auto me-auto">
+          <p class="text-muted mb-0">
+            Tổng số: <b>{{ service.total$ | async }}</b> bản ghi
+          </p>
+        </div>
+        <div class="col-auto">
+          <div class="text-md-right float-md-end pagination-rounded">
+            <ul
+              class="pagination pagination-rounded justify-content-end mb-2"
+            >
+              <pagination
+                [totalItems]="(service.total$| async)!"
+                [(ngModel)]="service.page"
+                [itemsPerPage]="service.pageSize"
+                [maxSize]="5"
+                previousText="&lsaquo;"
+                nextText="&rsaquo;"
+              ></pagination>
+            </ul>
+          </div>
+        </div>
+      </div>
+</div>

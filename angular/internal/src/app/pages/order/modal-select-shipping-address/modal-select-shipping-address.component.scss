@@ -1,0 +1,20 @@
+:host {
+  padding: 10px 15px;
+  .shipping-address-table {
+    .action {
+      a {
+        .icon {
+          cursor: pointer;
+          width: 20px;
+          margin: 0 5px;
+        }
+      }
+    }
+  }
+
+  .btn-skip-select-address {
+    text-decoration: underline !important;
+    color: #495057;
+    font-size: 12px;
+  }
+}

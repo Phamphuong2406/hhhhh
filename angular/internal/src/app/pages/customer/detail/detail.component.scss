@@ -1,0 +1,141 @@
+.ticket-form-wrap {
+  max-width: 800px;
+
+  .page-title-box {
+    h4 {
+      font-family: "Montserrat-Bold";
+    }
+
+    .btn-delete-account {
+      text-decoration: underline !important;
+      color: #495057;
+      font-size: 12px;
+    }
+  }
+
+  .btn-submit-form {
+    width: 200px;
+    ;
+  }
+
+  .sub-account-table {
+    .action {
+      a {
+        .icon {
+          cursor: pointer;
+          width: 20px;
+          margin: 0 5px;
+        }
+      }
+    }
+  }
+  .disabled{
+    cursor: not-allowed;
+    color: gray;
+  }
+  .custom-input-box,
+  .form-control-wrap {
+    position: relative;
+    label{
+      margin-bottom: 8px;;
+    }
+    .form-control {
+      padding-right: 70px;
+    }
+    .invalid-mes{
+      text-align: end;
+      color: #f46a6a;
+    }
+    .has-update {
+      position: absolute;
+      right: 5px;
+      top: 40px;
+      width: 55px;
+      display: flex;
+      justify-content: space-around;
+
+      img {
+        height: 12px;
+        cursor: pointer;
+
+        &.icon-tick {
+          height: 15px;
+          position: relative;
+          top: -2px
+        }
+      }
+    }
+  }
+
+  .modal-success-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.5);
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border-radius: 7px;
+      padding: 40px 100px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      .btn-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+
+      .icon-success {
+        width: 120px;
+        margin-bottom: 40px;
+        //transform: translate(30px, 0);
+      }
+
+      .des {
+        display: inline-block;
+        width: 300px;
+        text-align: center;
+        margin-bottom: 80px;
+      }
+
+      .btn-agree {
+        width: 200px;
+      }
+    }
+  }
+
+  .modal-subaccount {
+    .modal-box {
+      padding: 20px;
+      padding-top: 13px;
+      ;
+
+      .title {
+        text-align: left;
+        width: 100%;
+        font-family: "Montserrat-Bold";
+        margin-bottom: 20px;
+        ;
+      }
+    }
+
+    .btn-save {
+      width: 120px;
+      ;
+    }
+  }
+}

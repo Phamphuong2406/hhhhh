@@ -1,0 +1,298 @@
+<div class="card">
+    <div class="card-body">
+        <div class="page-title-box d-flex align-items-center justify-content-between">
+            <h4 class="mb-0 font-size-18"><a [routerLink]="['/quan-ly-don-hang/chi-tiet', shipmentCode]"><img
+                        class="icon-turn-back" src="./assets/images/icon/right-arrow.png" alt=""></a>Thông tin kiện hàng
+            </h4>
+            <div class="page-title-right">
+                <button type="button" class="btn-delete-invoince" [disabled]="parcelInfo && !parcelInfo.canDelete"
+                    (click)="deleteParcel()">Xoá Kiện</button>
+                <button type="button" class="btn-delete-invoince" (click)="openModalAddParcel()">Tạo kiện mới</button>
+            </div>
+        </div>
+        <div class="invoice-detail-box custom-form-wrap mb-5">
+
+            <form [formGroup]="form" class=" custom-form-wrap">
+                <div class="row">
+                    <div class="col-xxl-4 col-12">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-control-wrap">
+                                    <label for="customerEnterParcelCode" class="form-label m-0">Mã kiện{{
+                                        checkHasRequired(f.customerEnterParcelCode) ? "*": "" }}</label>
+                                    <div class="input-box">
+                                        <input type="text" formControlName="customerEnterParcelCode" class=""
+                                            [ngClass]="{ 'is-invalid': f.customerEnterParcelCode.errors && f.customerEnterParcelCode.errors.incorrect }" />
+                                        <div *ngIf="f.customerEnterParcelCode.errors" class="invalid-mes">
+                                            <div *ngIf="f.customerEnterParcelCode.errors.incorrect">
+                                                {{f.customerEnterParcelCode.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-control-wrap">
+                                    <label for="parcelType" class="form-label m-0">Loại kiện{{
+                                        checkHasRequired(f.parcelType) ?
+                                        "*": ""
+                                        }}</label>
+                                    <div class="input-box">
+                                        <ng-select [items]="parcelTypes" bindLabel="text"
+                                            [ngClass]="{ 'is-invalid': f.parcelType.errors && f.parcelType.errors.incorrect }"
+                                            bindValue="value" [clearable]="false" formControlName="parcelType">
+                                        </ng-select>
+                                        <div *ngIf="f.parcelType.errors" class="invalid-mes">
+                                            <div *ngIf="f.parcelType.errors.incorrect">
+                                                {{f.parcelType.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-8 col-12">
+                        <div class="row">
+                            <div class="col-xxl-3 col-6">
+                                <div class="form-control-wrap">
+                                    <label for="grossWeightKg" class="form-label m-0">Gross weight (kg)*</label>
+                                    <div class="input-box">
+                                        <input type="number" formControlName="grossWeightKg" class=""
+                                            [ngClass]="{ 'is-invalid': f.grossWeightKg.errors && f.grossWeightKg.errors.incorrect }" />
+                                        <div *ngIf="f.grossWeightKg.errors" class="invalid-mes">
+                                            <div *ngIf="f.grossWeightKg.errors.incorrect">
+                                                {{f.grossWeightKg.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-6">
+                                <div class="form-control-wrap">
+                                    <label for="lengthCm" class="form-label m-0">Dài (cm)*</label>
+                                    <div class="input-box">
+                                        <input type="number" formControlName="lengthCm" class=""
+                                            [ngClass]="{ 'is-invalid': f.lengthCm.errors && f.lengthCm.errors.incorrect }" />
+                                        <div *ngIf="f.lengthCm.errors" class="invalid-mes">
+                                            <div *ngIf="f.lengthCm.errors.incorrect">
+                                                {{f.lengthCm.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-6">
+                                <div class="form-control-wrap">
+                                    <label for="widthCm" class="form-label m-0">Rộng (cm)*</label>
+                                    <div class="input-box">
+                                        <input type="number" formControlName="widthCm" class=""
+                                            [ngClass]="{ 'is-invalid': f.widthCm.errors && f.widthCm.errors.incorrect }" />
+                                        <div *ngIf="f.widthCm.errors" class="invalid-mes">
+                                            <div *ngIf="f.widthCm.errors.incorrect">
+                                                {{f.widthCm.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-6">
+                                <div class="form-control-wrap">
+                                    <label for="heightCm" class="form-label m-0">Cao (cm)*</label>
+                                    <div class="input-box">
+                                        <input type="number" formControlName="heightCm" class=""
+                                            [ngClass]="{ 'is-invalid': f.heightCm.errors && f.heightCm.errors.incorrect }" />
+                                        <div *ngIf="f.heightCm.errors" class="invalid-mes">
+                                            <div *ngIf="f.heightCm.errors.incorrect">
+                                                {{f.heightCm.errors.mes}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6 col-12">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="form-control-wrap">
+                                    <label for="serviceType" class="form-label m-0">Thể tích (m3)</label>
+                                    <div class="input-box">
+                                        <input class="" formControlName="volumeM3" type="number" />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-control-wrap">
+                                    <label for="serviceType" class="form-label m-0">Số link SP</label>
+                                    <div class="input-box">
+                                        <input class="" type="number" formControlName="productLinksCount" />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="form-control-wrap">
+                                    <label for="serviceType" class="form-label m-0">Số lượng SP</label>
+                                    <div class="input-box">
+                                        <input class="" type="number" formControlName="quantityOfProducts" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6 col-12">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="form-control-wrap">
+                                    <label for="serviceType" class="form-label m-0">Trị giá (JPY)</label>
+                                    <div class="input-box">
+                                        <input class="" formControlName="totalPriceJpy" type="number" />
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-xxl-8 col-md-4 col-6">
+                                <div class="d-flex h-100 justify-content-end align-items-center">
+                                    <input type="checkbox" formControlName="hasPinProduct">
+                                    <label class="m-0 text-primary" style="padding-left: 15px;" for="">Chứa thiết bị có pin</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <app-page-title title="Thông tin sản phẩm" />
+
+        <div class="package-search-box mb-3">
+            <div class="search-box me-5">
+                <div class="custom-input-box">
+                    <input type="search" class="form-control" id="searchInput"
+                        [(ngModel)]="packageDetailProductService.searchTerm"
+                        placeholder="Nhập mã JANcode hoặc tên sản phẩm để tìm kiếm" />
+
+                </div>
+            </div>
+            <div class="d-flex h-100 justify-content-between align-items-center actions">
+                <button class="btn btn-sm btn-outline-dark" [disabled]="removeProductIds.length == 0"
+                    (click)="removeManyProduct()">Xoá</button>
+                <button class="btn btn-sm btn-outline-dark" [disabled]="parcelInfo && !parcelInfo.canUpdate"
+                    (click)="openModalAddProduct()">Thêm SP</button>
+                <button class="btn btn-sm btn-outline-dark" (click)="openModalAddManyJanCode()">Thêm nhiều SP</button>
+                <button class="btn btn-sm btn-outline-dark" (click)="openModalUploadFile()">Upload file excel</button>
+            </div>
+        </div>
+
+        <div class="table-box mb-3">
+            <div class="table-responsive table-search-product">
+                <table class="table align-middle dt-responsive nowrap w-100 table-check table-edits" id="job-list">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" style="min-width: 40px;">
+                                <div class="table-input-checkbox input-select-all">
+                                    <input type="checkbox" (change)="selectAllParacel($event)" [checked]="checkAll">
+                                </div>
+                            </th>
+                            <th scope="col">Mã JANcode</th>
+                            <th scope="col">Tên SP <br>tiếng Nhật</th>
+                            <th scope="col">Tên SP <br>tiếng Anh</th>
+                            <th scope="col">Loại SP</th>
+                            <th scope="col">Xuất xứ</th>
+                            <th scope="col" class="text-end" style="min-width: 40px;">SL</th>
+                            <th scope="col" class="text-end">Đơn giá<br>(JPY)</th>
+                            <th scope="col" class="text-end">Thành tiền<br>(JPY)</th>
+                            <th scope="col" style="padding-left: 40px;">Link SP</th>
+                            <th scope="col">Mô tả SP</th>
+                            <th scope="col">Ảnh SP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngIf="list.length > 0; else noData">
+                            <tr *ngFor="let data of list" (dblclick)="viewProductDetail(data.id)" class="product-item"
+                                [ngClass]="{'invalid-product': data.dataInvalid}">
+                                <td class="text-center" [width]="50">
+                                    <div class="table-input-checkbox ">
+                                        <input type="checkbox" [disabled]="!data.canDelete"
+                                            (change)="selectProductChange($event, data.id)" [checked]="data.canDelete? removeProductIds.indexOf(data.id) > -1? true : allIsSelect : data.canDelete">
+                                    </div>
+                                </td>
+                                <td class="font-montserrat-bold" style="min-width: 150px;">
+                                    <p *ngIf="data.janCode" class="m-0 d-flex justify-content-between">
+                                        {{data.janCode}}
+                                        <i *ngIf="data.note">
+                                            <p class="note-icon">{{data.note}}</p>
+                                        </i>
+                                    </p>
+                                </td>
+                                <td scope="row"> {{ data.janProductName }} </td>
+                                <td scope="row">{{ data.engProductName }}</td>
+                                <td>{{ data.categoryName }}</td>
+                                <td> {{ data.countryOfOrigin }} </td>
+                                <td class="text-end"> {{ data.quantity | number }}</td>
+                                <td class="text-end"> {{ data.unitPriceJpy | number }}</td>
+                                <td class="text-end"> {{ data.unitPriceJpy * data.quantity | number }}</td>
+                                <td class="cell--product-link" style="padding-left: 40px;">
+                                    <div class="link">{{ data.productUrl }}</div>
+                                </td>
+                                <td class="cell--product-des">
+                                    <div class="des">{{ data.description }}</div>
+                                </td>
+                                <td class="cell--product-img">
+                                    <div class="img-box">
+                                        <img [src]="data.imageUrls != null && data.imageUrls.length > 0 ? data.imageUrls[0]: ''"
+                                            alt="">
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-container>
+                        <ng-template #noData>
+                            <tr>
+                                <td colspan="13" class="text-center"><span class="font-italic"
+                                        style="font-style: italic;">Chưa có dữ liệu</span></td>
+                            </tr>
+                        </ng-template>
+                    </tbody>
+                </table>
+            </div>
+            <div *ngIf="packageDetailProductService" class="row justify-content-between align-items-center">
+                <div class="col-auto me-auto">
+                    <p class="text-muted mb-0">
+                        Tổng số: <b>{{ packageDetailProductService.total$ | async }}</b> bản ghi
+                    </p>
+                </div>
+                <div class="col-auto">
+                    <div class="text-md-right float-md-end pagination-rounded">
+                        <ul class="pagination pagination-rounded justify-content-end mb-2">
+                            
+                            <pagination [totalItems]="(packageDetailProductService.total$| async)!"
+                                [(ngModel)]="packageDetailProductService.page"
+                                [itemsPerPage]="packageDetailProductService.pageSize" [maxSize]="5"
+                                previousText="&lsaquo;" nextText="&rsaquo;"
+                               (click)="pageChaged()"></pagination>
+                        </ul>
+                    </div>
+                </div>
+                <!--end col-->
+            </div>
+        </div>
+        <div class="row mb-5">
+            <div class="col-12">
+                <button class="btn btn-sm btn-outline-dark" [disabled]="parcelInfo && !parcelInfo.canUpdate"
+                    (click)="openModalAddProduct()">Thêm sản phẩm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 text-center">
+        <button class="btn btn-sm btn-primary" style="width:200px" (click)="save()">Lưu thông tin sản phẩm</button>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+:host {
+    padding: 10px 15px;
+
+    .form-add-many-wrap {
+        .tabs {
+            display: flex;
+            width: 100%;
+            position: relative;
+            bottom: -1px;
+
+            .tab-item {
+                border: 1px solid #9f9c9c;
+                border-radius: 10px 10px 0 0;
+                padding: 5px 15px;
+                position: relative;
+                left: -1px;
+                cursor: pointer;
+
+                &:first-child {
+                    left: 0;
+                }
+
+                &.selected {
+                    cursor: default;
+                    border-bottom: 1px solid #fff;
+                }
+
+            }
+        }
+
+        .input-add-many-jancode {
+            border-radius: 0 0 4px 4px;
+            border: 1px solid #9f9c9c;
+            padding: 10px 15px;
+            ;
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+}
+
+::ng-deep .modal {
+    .modal-add-many-product {
+        min-width: 550px !important;
+    }
+}

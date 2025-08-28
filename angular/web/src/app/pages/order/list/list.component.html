@@ -1,0 +1,165 @@
+<div class="page-title-box d-flex align-items-center justify-content-between">
+    <h4 class="mb-0 font-size-18">Quản lý đơn hàng</h4>
+    <div class="page-title-right">
+        <a href="javascript:;" (click)="openModalUploadInvoice()" class="btn-create-invoice btn btn-sm btn-primary me-3">Upload file Invoice</a>
+        <a href="quan-ly-don-hang/chi-tiet" class="btn-create-invoice btn btn-sm btn-primary">Tạo mới Invoice</a>
+    </div>
+</div>
+
+<div class="search-box">
+    <div class="row mb-3">
+        <div class="col-3">
+            <div class="custom-input-box">
+                <input type="search" class="form-control" [(ngModel)]="service.searchTerm" id="searchInput" placeholder="Nhập mã invoice để tìm kiếm" />
+                <img src="./assets/images/icon/search.png" (click)="service.refresh()" class="input-icon icon-btn" alt="">
+            </div>
+
+            <!-- [(ngModel)]="service.searchTerm" -->
+
+        </div>
+        <div class="col-3">
+            <div class="row align-items-center">
+                <div class="col-5 d-flex align-items-center justify-content-end">
+                    <label for="serviceType" class="form-label m-0">Thời gian</label>
+                </div>
+                <div class="col-7">
+                    <input type="text" class="form-control date" [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+                        placeholder="dd/mm/yyyy - dd/mm/yyyy" (click)="hidden=!hidden" name="daterange"
+                        autocomplete="off" [(ngModel)]="selected" (bsValueChange)="dateTimeOnChange($event)"
+                        bsDaterangepicker />
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="row align-items-center">
+                <div class="col-5 d-flex align-items-center justify-content-end">
+                    <label for="serviceType" class="form-label m-0">Trạng thái hồ sơ</label>
+                </div>
+                <div class="col-7">
+                    <ng-select [items]="invoiceStatusTypes" bindLabel="text" bindValue="value" [clearable]="false"
+                        [(ngModel)]="service.invoiceStatus" [ngModelOptions]="{ standalone: true }">
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="row align-items-center">
+                <div class="col-5 d-flex align-items-center justify-content-end">
+                    <label for="serviceType" class="form-label m-0">Trạng thái vận chuyển</label>
+                </div>
+                <div class="col-7">
+                    <ng-select [items]="shippingStatusSelectItems" bindLabel="text" bindValue="value"
+                        [clearable]="false" [(ngModel)]="service.shippingStatus"
+                        [ngModelOptions]="{ standalone: true }">
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="search-box-acitons mb-3">
+            <button type="button" class="btn btn-sm btn-outline-dark" style="width: 50px;" [disabled]="selectedShipmentCodes.length == 0" (click)="removeManyShipment()">Xoá</button>
+            <button type="button" class="btn btn-sm btn-primary m-3" style="width: 200px;" [disabled]="selectedShipmentCodes.length == 0"  (click)="tranferManyToCustomerService()">Truyền Invoice</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="table-box">
+    <div class="table-responsive">
+        <table class="table align-middle dt-responsive nowrap w-100 table-check table-edits" id="job-list">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">
+                        <div class="table-input-checkbox input-select-all">
+                            <!-- <input type="checkbox" > -->
+                        </div>
+                    </th>
+                    <th scope="col">Mã Invoice</th>
+                    <th scope="col">POD</th>
+                    <th scope="col">POA</th>
+                    <th scope="col" class="text-end">Số kiện</th>
+                    <th scope="col" class="text-end">Số link SP</th>
+                    <th scope="col" class="text-end">Số lượng SP</th>
+                    <th scope="col" class="text-end">Thể tích (m3)</th>
+                    <th scope="col" class="text-end">GW (kg)</th>
+                    <th scope="col" class="text-end">CW (kg)</th>
+                    <th scope="col" style="padding-left: 30px;">Trạng thái hồ sơ</th>
+                    <th scope="col">Trạng thái vận chuyển</th>
+                    <th scope="col" class="text-end">Trị giá (JPY)</th>
+                    <th scope="col" style="padding-left: 30px;width: 150px;">Ngày tạo</th>
+                    <th scope="col" style="width: 100px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="lists && lists.length > 0; else noData">
+                    <tr *ngFor="let data of lists" (dblclick)="viewDetail(data.shipmentCode)">
+                        <td class="text-center" [width]="50">
+                            <div class="table-input-checkbox ">
+                                <input type="checkbox" [disabled]="!data.canDelete || !data.canTransferToCS" (change)="selectShipmentChange($event, data.shipmentCode)">
+                            </div>
+                        </td>
+                        <td class="font-montserrat-bold">{{data.invoiceCode}}</td>
+                        <td scope="row">
+                            {{
+                            data.poa
+                            }}
+                        </td>
+                        <td scope="row">{{ data.pod }}</td>
+                        <td class="text-end">{{ data.shipmentUnitCount | number }}</td>
+                        <td class="text-end">{{ data.productLinksCount | number }}</td>
+                        <td class="text-end">{{ data.quantityOfProducts | number }}</td>
+                        <td class="text-end">{{ data.totalVolume | number: '0.2-2' }}</td>
+                        <td class="text-end">{{ data.totalGrossWeight | number: '0.2-2' }}</td>
+                        <td class="text-end">{{ data.totalChargeableWeight | number: '0.2-2' }}</td>
+                        <td [class]="'invoiceStatus_'+data.invoiceStatusId" style="padding-left: 30px;">{{ data.invoiceStatusName }}</td>
+                        <td>{{ data.shippingStatusName }}</td>
+                        <td class="text-end">{{ data.totalPriceJpy | number }}</td>
+    
+                        <td [width]="150" style="padding-left: 30px;">
+                            {{ data.createdAt | date : "hh:mm" }} <br/>
+                            {{ data.createdAt | date : "dd/MM/yyyy" }}
+                        </td>
+                        <td>
+                            <button (click)="openModalPreviewInvoice(data.shipmentCode)"
+                                        class="btn btn-sm btn-outline-dark">Xem Inv</button>
+                        </td>
+    
+                    </tr> 
+                </ng-container>
+                <ng-template #noData>
+                    <tr>
+                       <td colspan="15" class="text-center"><span class="font-italic" style="font-style: italic;">Chưa có dữ liệu</span></td> 
+                    </tr>
+                </ng-template>
+                
+              
+            </tbody>
+        </table>
+    </div>
+    <div class="row justify-content-between align-items-center">
+        <div class="col-auto me-auto">
+          <p class="text-muted mb-0">
+            Tổng số: <b>{{ service.total$ | async }}</b> bản ghi
+          </p>
+        </div>
+        <div class="col-auto">
+          <div class="text-md-right float-md-end pagination-rounded">
+            <ul
+              class="pagination pagination-rounded justify-content-end mb-2"
+            >
+              <pagination
+                [totalItems]="(service.total$| async)!"
+                [(ngModel)]="service.page"
+                [itemsPerPage]="service.pageSize"
+                [maxSize]="5"
+                previousText="&lsaquo;"
+                nextText="&rsaquo;"
+              ></pagination>
+            </ul>
+          </div>
+        </div>
+        <!--end col-->
+      </div>
+</div>

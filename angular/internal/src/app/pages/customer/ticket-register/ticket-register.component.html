@@ -1,0 +1,93 @@
+
+<div class="container-fluid">
+    <app-page-title
+    title="Duyệt hồ sơ"
+    [breadcrumbItems]="breadCrumbItems"
+    ></app-page-title>
+
+    <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body border-bottom">
+              <div class="row g-3">
+                <div class="col-xxl-8 col-lg-6">
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="searchInput"
+                    placeholder="Nhập tên, SĐT hoặc E-mail khách hàng để tìm kiếm"
+                    [(ngModel)]="service.searchTerm"                    
+                  />
+                  
+                </div>
+                <!-- <div class="col-xxl-4 col-lg-6">
+                    <input type="text" class="form-control date"  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" placeholder="dd/mm/yyyy - dd/mm/yyyy" (click)="hidden=!hidden" name="daterange" autocomplete="off"
+                    [(ngModel)]="selected" (bsValueChange)="dateTimeOnChange($event)" bsDaterangepicker/>
+                </div> -->
+                
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table
+                  class="table align-middle dt-responsive nowrap w-100 table-check table-edits"
+                  id="job-list"
+                >
+                  <thead class="table-light">
+                    <tr>
+                      <th scope="col"  >Tên Khách hàng</th>
+                      <th scope="col" >Địa chỉ</th>
+                      <th scope="col"  >Số điện thoại</th>
+                      <th scope="col" >E-mail</th>
+                      <th scope="col" >
+                        Thời gian đăng ký
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of lists" (dblclick)="viewDetail(data.stateId)">
+                      
+                      <td scope="row" >{{ data.companyName == null || data.companyName == undefined || data.companyName == "" ? data.companyRepresentative : data.companyName  }}</td>
+                      <td scope="row" >{{ data.companyAddress }}</td>
+                      <td >{{ data.phoneNumber }}</td>
+                      <td>
+                        {{ data.email }}
+                      </td>
+                      <td [width]="150">
+                        {{ data.actionTime | date : "hh:mm - dd/MM/yyyy" }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row justify-content-between align-items-center">
+                <div class="col-auto me-auto">
+                  <p class="text-muted mb-0">
+                    Tổng số: <b>{{ total | async }}</b> bản ghi
+                  </p>
+                </div>
+                <div class="col-auto">
+                  <div class="text-md-right float-md-end pagination-rounded">
+                    <ul
+                      class="pagination pagination-rounded justify-content-end mb-2"
+                    >
+                      <pagination
+                        [totalItems]="(total | async)!"
+                        [(ngModel)]="service.page"
+                        [itemsPerPage]="service.pageSize"
+                        [maxSize]="5"
+                        previousText="&lsaquo;"
+                        nextText="&rsaquo;"
+                      ></pagination>
+                    </ul>
+                  </div>
+                </div>
+                <!--end col-->
+              </div>
+              <!--end row-->
+            </div>
+          </div>
+        </div>
+      </div>
+</div>
+

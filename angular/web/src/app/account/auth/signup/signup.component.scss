@@ -1,0 +1,74 @@
+
+.account-pages {
+  .title-register-custom {
+    font-size: 26px;
+    margin-bottom: 0;
+  }
+  .ecommerce-types {
+    display: flex;
+    justify-content: center;
+    .ecommerce-type {
+      width: 150px;
+      border-radius: 9px;
+      border: 1px solid var(--bs-border-color-translucent);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 36px;
+      margin: 0 20px;
+      cursor: pointer;
+      &.selected {
+        background: #C9AB73;
+        color: #fff;
+      }
+    }
+  }
+  .btn-submit-form{
+    width: 200px;;
+  }
+
+
+  .modal-success-wrap{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    .overlay{
+     background: rgba(0,0,0,.5); 
+     width: 100%;
+     height: 100%;
+    }
+    .modal-box{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        border-radius: 7px;
+        padding: 40px 100px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .btn-close{
+          position: absolute;
+          top: 15px;
+          right: 15px;
+        }
+        .icon-success{
+          width: 180px;
+          margin-bottom: 20px;
+          transform: translate( 19px, 0);
+        }
+        .des{
+          display:  inline-block;;
+          width: 300px;
+          text-align: center;
+        }
+        .btn-agree{
+          width: 200px;
+        }
+    }
+  }
+}

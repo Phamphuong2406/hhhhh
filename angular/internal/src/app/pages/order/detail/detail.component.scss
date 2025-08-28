@@ -1,0 +1,54 @@
+.page-title-box {
+    .icon-turn-back {
+      margin-right: 15px;
+      width: 20px;
+      position: relative;
+      top: -1px;
+    }
+    h4 {
+      vertical-align: middle;
+      font-family: "Montserrat-Bold";
+    }
+    .btn-delete-invoince {
+      text-decoration: underline !important;
+      color: #495057;
+      background: none;
+      border: none;
+      font-size: 12px;
+      &:focus-visible {
+        outline: none;
+      }
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .package-search-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .search-box {
+      flex-grow: 2;
+    }
+    .actions {
+      button {
+        height: 100%;
+        margin-left: 15px;
+      }
+    }
+  }
+  .shipping-address-info {
+    padding: 0 20px;
+    .btn-select-address {
+      width: 25px;
+      cursor: pointer;
+    }
+  }
+
+tbody tr:hover td {
+  cursor: pointer;
+  background-color: #EEEEEE;
+  transition: background-color 0.5s;
+}
+

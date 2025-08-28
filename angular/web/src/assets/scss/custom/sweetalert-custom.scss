@@ -1,0 +1,10 @@
+.swal2-popup {
+  .swal2-styled {
+    &.sweetalert-btn-custom {
+      padding: 5px 20px;
+      &.swal2-confirm {
+        background-color: #606ce4;
+      }
+    }
+  }
+}

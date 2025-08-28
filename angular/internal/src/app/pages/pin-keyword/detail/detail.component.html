@@ -1,0 +1,27 @@
+<div class="card">
+    <div class="card-body">
+        <div class="page-title-box d-flex align-items-center justify-content-between">
+            <div class="w-100 d-flex justify-content-between">
+                <h4 class="mb-0 font-size-18">Thêm mới từ khóa</h4>
+                <a (click)="close()"><img class="icon-turn-back"
+                    src="./assets/images/icon/close.png" alt=""></a>
+            </div>
+        </div>
+        
+        <div class="keyword-detail-box custom-form-wrap">
+                <div class="col-xxl-12 col-6 ">
+                    <div class="form-control-wrap">
+                        <label class="form-label m-0">Nhập từ khóa</label>
+                        <div class="input-box">
+                            <textarea rows="10" [(ngModel)]="inputKey" 
+                            placeholder="Nhập từ khóa&#10;Xuống dòng để nhập nhiều từ khóa khác nhau"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-12 text-center">
+                        <div class="btn btn-sm btn-primary" style="width: 150px;" (click)="createKeyword()">Thêm mới
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+.ticket-form-wrap {
+  max-width: 800px;
+  .page-title-box {
+    h4 {
+      font-family: "Montserrat-Bold";
+    }
+    .btn-delete-account {
+      text-decoration: underline !important;
+      color: #495057;
+      font-size: 12px;
+    }
+  }
+  .btn-submit-form{
+    width: 200px;;
+  }
+
+  .modal-success-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    .overlay {
+      background: rgba(0, 0, 0, 0.5);
+      width: 100%;
+      height: 100%;
+    }
+    .modal-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border-radius: 7px;
+      padding: 40px 100px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      .btn-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+      .icon-success {
+        width: 120px;
+        margin-bottom: 40px;
+        //transform: translate(30px, 0);
+      }
+      .des {
+        display: inline-block;
+        width: 300px;
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .btn-agree {
+        width: 200px;
+      }
+    }
+  }
+
+  .invalid-mes{
+    text-align: end;
+    color: #f46a6a;
+  }
+}

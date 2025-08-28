@@ -1,0 +1,71 @@
+<div class="modal-title-box d-flex align-items-center justify-content-between mb-4">
+    <h4 class="mb-0 font-size-18 text-uppercase">Thông tin giao phát</h4>
+    <div class="page-title-right">
+        <button  class="btn btn-sm btn-primary" style="min-width: 117px;margin-right: 15px;" [disabled]="selectedParcelIds.length <= 0" (click)="openModalSelectShippingAddress()">Chọn địa chỉ</button>
+        <i class="fa fa-times close-modal-more-result font-size-18 " style="cursor: pointer;"
+         (click)="bsModalRef.hide()"></i>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle dt-responsive nowrap w-100 table-check table-edits"
+        id="job-list">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">
+                    <div class="table-input-checkbox text-center align-middle input-select-all">
+                        <input type="checkbox" (change)="selectAllParacel($event)" [checked]="checkAll">
+                    </div>
+                </th>
+                <th scope="col" class="align-middle">Mã Kiện</th>
+                <th scope="col" class="align-middle">Địa chỉ</th>
+                <th scope="col" class="align-middle"></th>
+                <th scope="col" class="align-middle"></th>
+                <th scope="col" class="align-middle"></th>
+
+                
+            </tr>
+        </thead>
+        
+        <tbody>
+            <ng-container *ngIf="l && l.length > 0; else noAddress">
+                
+                <tr style="cursor: pointer;" *ngFor="let data of l">
+                    <td class="text-center" [width]="50">
+                        <div class="table-input-checkbox">
+                            <input type="checkbox"    
+                                (change)="selectParcelChange($event, data.parcelCode)" [checked]="allIsSelect"> 
+                        </div>
+                        <!-- [checked]="data.canDelete ? allIsSelect : data.canDelete -->
+                    </td>
+                    <td>{{ data.customerEnterParcelCode}}</td>
+                    <ng-container *ngIf="data.shippingAddress.recipientName != null && data.shippingAddress.recipientPhoneNumber != null && data.shippingAddress.recipientAddress != null; else noAddr">
+                        <td>{{data.shippingAddress.recipientName}}</td>
+                        <td>{{data.shippingAddress.recipientPhoneNumber}}</td>
+                        <td>{{data.shippingAddress.recipientAddress}}</td>
+                        <td><div class="info-edit" style="width: 20px;margin-left: 10px;">
+                            <a (click)="openModalSelectShippingAddress(data.parcelCode)"><img style="width: 100%;cursor: pointer;" class="icon"
+                                    src="./assets/images/icon/edit-text.png" alt="" class="btn-select-address" /></a>
+                        </div></td>
+                    </ng-container>
+                    <ng-template #noAddr>
+                        <td><button class="btn btn-lg btn-outline-primary" style="padding: 0.35rem 0.75rem;font-size: 12px;font-weight: 500;" (click)="openModalSelectShippingAddress(data.parcelCode)">Chọn địa chỉ</button></td>  
+                    </ng-template>   
+                </tr>
+                
+            </ng-container>
+            <ng-template #noAddress>
+                <tr>
+                    <td colspan="3" class="text-center font-italic text-secondary">Chưa có địa chỉ</td>
+                    
+                </tr>
+            </ng-template>
+
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-center w-100">
+    <button class="btn btn-sm btn-primary" style="min-width: 117px; margin-right: 15px;" [disabled]="selectedParcelIds.length <= 0" (click)="openModalSelectShippingAddress()">Chọn địa chỉ</button>
+    <button class="btn btn-sm btn-primary" style="min-width: 117px; margin-right: 15px;" (click)="onClickDone()">Hoàn tất</button>
+</div>

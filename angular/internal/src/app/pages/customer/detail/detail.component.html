@@ -1,0 +1,324 @@
+<div class="ticket-form-wrap">
+  <div class="page-title-box d-flex align-items-center justify-content-between">
+    <h4 class="mb-0 font-size-18">Thông tin chi tiết</h4>
+    <div class="page-title-right">
+      <a href="javascript:;"  class="btn-delete-account" (click)="changeActiveAccount(!defaultModel.isActive)">{{defaultModel.isActive ? "Đóng tài khoản" : "Mở tài khoản" }}</a>
+    </div>
+  </div>
+  <form class="needs-validation" name="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <alert type="danger" *ngIf="error" [dismissible]="false">{{ error }}</alert>
+
+    <div class="mb-3">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-6">
+            <div class="form-control-wrap">
+              <label for="companyName" class="form-label">Tên doanh nghiệp{{
+                checkFieldHasRequired(f.companyName) ? "*": "" }}</label>
+              <div class="input-box">
+                <input type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': f.companyName.errors && f.companyName.errors.incorrect }"
+                  formControlName="companyName" />
+                <div *ngIf="f.companyName.errors" class="invalid-mes">
+                  <div *ngIf="f.companyName.errors.incorrect">
+                    {{f.companyName.errors.mes}}
+                  </div>
+                </div>
+                <div class="has-update" *ngIf="f.companyName[CUSTOM_FORM_HAS_UPDATE]">
+                  <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.companyName)" alt="" />
+                  <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.companyName)" class="icon-tick"
+                    alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="form-control-wrap">
+              <label for="companyCode" class="form-label">Mã khách hàng{{
+                checkFieldHasRequired(f.companyCode) ? "*": "" }}</label>
+              <div class="input-box">
+                <input type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': f.companyCode.errors && f.companyCode.errors.incorrect }"
+                  formControlName="companyCode" />
+                <div *ngIf="f.companyCode.errors" class="invalid-mes">
+                  <div *ngIf="f.companyCode.errors.incorrect">
+                    {{f.companyCode.errors.mes}}
+                  </div>
+                </div>
+                <div class="has-update" *ngIf="f.companyCode[CUSTOM_FORM_HAS_UPDATE]">
+                  <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.companyCode)" alt="" />
+                  <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.companyCode)" class="icon-tick"
+                    alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 mb-3">
+      <div class="form-control-wrap">
+        <label for="address" class="form-label">Địa chỉ doanh nghiệp{{
+          checkFieldHasRequired(f.address) ? "*": "" }}</label>
+        <div class="input-box">
+          <input type="text" class="form-control"
+            [ngClass]="{ 'is-invalid': f.address.errors && f.address.errors.incorrect }" formControlName="address" />
+          <div *ngIf="f.address.errors" class="invalid-mes">
+            <div *ngIf="f.address.errors.incorrect">
+              {{f.address.errors.mes}}
+            </div>
+          </div>
+          <div class="has-update" *ngIf="f.address[CUSTOM_FORM_HAS_UPDATE]">
+            <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.address)" alt="" />
+            <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.address)" class="icon-tick" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-12 mb-3">
+      <div class="row">
+        <div class="col-6">
+          <div class="form-control-wrap">
+            <label for="representative" class="form-label">Người đại diện{{
+              checkFieldHasRequired(f.representative) ? "*": "" }}</label>
+            <div class="input-box">
+              <input type="text" class="form-control"
+                [ngClass]="{ 'is-invalid': f.representative.errors && f.representative.errors.incorrect }"
+                formControlName="representative" />
+              <div *ngIf="f.representative.errors" class="invalid-mes">
+                <div *ngIf="f.representative.errors.incorrect">
+                  {{f.representative.errors.mes}}
+                </div>
+              </div>
+              <div class="has-update" *ngIf="f.representative[CUSTOM_FORM_HAS_UPDATE]">
+                <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.representative)" alt="" />
+                <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.representative)" class="icon-tick"
+                  alt="" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-6">
+          <div class="form-control-wrap">
+            <label for="taxCode" class="form-label">Mã số thuế{{
+              checkFieldHasRequired(f.taxCode) ? "*": "" }}</label>
+            <div class="input-box">
+              <input type="text" class="form-control"
+                [ngClass]="{ 'is-invalid': f.taxCode.errors && f.taxCode.errors.incorrect }"
+                formControlName="taxCode" />
+              <div *ngIf="f.taxCode.errors" class="invalid-mes">
+                <div *ngIf="f.taxCode.errors.incorrect">
+                  {{f.taxCode.errors.mes}}
+                </div>
+              </div>
+              <div class="has-update" *ngIf="f.taxCode[CUSTOM_FORM_HAS_UPDATE]">
+                <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.taxCode)" alt="" />
+                <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.taxCode)" class="icon-tick" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-6">
+
+            <div class="form-control-wrap">
+              <label for="phoneNumber" class="form-label">Số điện thoại{{
+                checkFieldHasRequired(f.phoneNumber) ? "*": "" }}</label>
+              <div class="input-box">
+                <input type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': f.phoneNumber.errors && f.phoneNumber.errors.incorrect }"
+                  formControlName="phoneNumber" />
+                <div *ngIf="f.phoneNumber.errors" class="invalid-mes">
+                  <div *ngIf="f.phoneNumber.errors.incorrect">
+                    {{f.phoneNumber.errors.mes}}
+                  </div>
+                </div>
+                <div class="has-update" *ngIf="f.phoneNumber[CUSTOM_FORM_HAS_UPDATE]">
+                  <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.phoneNumber)" alt="" />
+                  <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.phoneNumber)" class="icon-tick"
+                    alt="" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="col-6">
+            <div class="form-control-wrap">
+              <label for="email" class="form-label">E-mail{{
+                checkFieldHasRequired(f.email) ? "*": "" }}</label>
+              <div class="input-box">
+                <input type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': f.email.errors && f.email.errors.incorrect }" formControlName="email" />
+                <div *ngIf="f.email.errors" class="invalid-mes">
+                  <div *ngIf="f.email.errors.incorrect">
+                    {{f.email.errors.mes}}
+                  </div>
+                </div>
+                <div class="has-update" *ngIf="f.email[CUSTOM_FORM_HAS_UPDATE]">
+                  <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.email)" alt="" />
+                  <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.email)" class="icon-tick" alt="" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3 col-12">
+      <div class="form-control-wrap">
+        <label for="shippingAddress" class="form-label">Địa chỉ nhận hàng{{
+          checkFieldHasRequired(f.shippingAddress) ? "*": "" }}</label>
+        <div class="input-box">
+          <input type="text" class="form-control"
+            [ngClass]="{ 'is-invalid': f.shippingAddress.errors && f.shippingAddress.errors.incorrect }"
+            formControlName="shippingAddress" />
+          <div *ngIf="f.shippingAddress.errors" class="invalid-mes">
+            <div *ngIf="f.shippingAddress.errors.incorrect">
+              {{f.shippingAddress.errors.mes}}
+            </div>
+          </div>
+          <div class="has-update" *ngIf="f.shippingAddress[CUSTOM_FORM_HAS_UPDATE]">
+            <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.shippingAddress)" alt="" />
+            <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.shippingAddress)" class="icon-tick"
+              alt="" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mb-3">
+      <div class="col-12">
+        <div class="row">
+          <div class="col-6">
+            <div class="form-control-wrap">
+              <label for="recipientPhoneNumber" class="form-label">SĐT nhận hàng{{
+                checkFieldHasRequired(f.recipientPhoneNumber) ? "*": "" }}</label>
+              <div class="input-box">
+                <input type="text" class="form-control"
+                  [ngClass]="{ 'is-invalid': f.recipientPhoneNumber.errors && f.recipientPhoneNumber.errors.incorrect }"
+                  formControlName="recipientPhoneNumber" />
+                <div *ngIf="f.recipientPhoneNumber.errors" class="invalid-mes">
+                  <div *ngIf="f.recipientPhoneNumber.errors.incorrect">
+                    {{f.recipientPhoneNumber.errors.mes}}
+                  </div>
+                </div>
+                <div class="has-update" *ngIf="f.recipientPhoneNumber[CUSTOM_FORM_HAS_UPDATE]">
+                  <img src="./assets/images/icon/close.png" (click)="rejectUpdate(f.recipientPhoneNumber)" alt="" />
+                  <img src="./assets/images/icon/tick.png" (click)="approveUpdate(f.recipientPhoneNumber)"
+                    class="icon-tick" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <label for="serviceType" class="form-label">Loại khách hàng*</label>
+            <ng-select [items]="customerTypes" (change)="onChangeCustomerType()" bindLabel="name" bindValue="code"
+              [clearable]="false" formControlName="customerType">
+            </ng-select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 d-flex justify-content-center">
+      <button class="btn btn-primary btn-submit-form" type="button" (click)="onSubmit()">
+        Lưu thay đổi
+      </button>
+    </div>
+  </form>
+  <div class="sub-accounts-wrap">
+    <div class="page-title-box d-flex align-items-center justify-content-between">
+      <h4 class="mb-0 font-size-18">Danh sách tài khoản phụ</h4>
+      <div class="page-title-right">
+        <button type="button" (click)="openModalSubAccountFormModal()"
+          class="btn btn-outline-dark btn-add-sub-account btn-sm" [disabled]="_isDisabledBtnAddSubAccount">
+          Thêm tài khoản phụ
+        </button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle dt-responsive nowrap w-100 table-check table-edits sub-account-table"
+        id="job-list">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="text-center">Tên</th>
+            <th scope="col" class="text-center">Email</th>
+            <th scope="col" class="text-center" [width]="120">Chỉnh sửa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="subAccounts && subAccounts.length > 0; else noSubAccount">
+            <tr *ngFor="let data of subAccounts" (dblclick)="viewDetail(data.email)">
+              <td class="text-center">{{ data.displayName }}</td>
+              <td class="text-center">{{ data.email }}</td>
+              <td class="text-center action" [width]="120">
+                <a (click)="openModalEditSubAccount(data.displayName , data.email)"><img class="icon"
+                    src="./assets/images/icon/edit-text.png" alt="" /></a>
+                <a (click)="deleteSubAccount(data.email)"><img class="icon" src="./assets/images/icon/delete-btn.png"
+                    alt="" /></a>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="3" style="padding: 20px;"></td>
+            </tr>
+          </ng-container>
+          <ng-template #noSubAccount>
+            <tr>
+              <td colspan="3" class="text-center font-italic text-secondary">Chưa có tài khoản phụ</td>
+            </tr>
+          </ng-template>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-subaccount modal-success-wrap" *ngIf="_isShowSubAccountModal">
+      <div class="overlay"></div>
+      <div class="modal-box">
+        <a href="javascript:;" class="btn-close" (click)="closeModalSubAccountFormModal()"></a>
+        <h4 class="title">Tài khoản phụ</h4>
+        <form [formGroup]="subAccountForm" class="mb-4">
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="displayName" class="form-label">Tên*</label>
+
+              <input type="text" formControlName="displayName" class="form-control" [ngClass]="{
+                'is-invalid': subAccountFormSubmitted && saf.displayName.errors
+              }" id="displayName" />
+
+              <div *ngIf="subAccountFormSubmitted && saf.displayName.errors" class="invalid-feedback">
+                <div *ngIf="saf.displayName.errors.incorrect">{{saf.displayName.errors.mes}}</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="col-12">
+                <label for="email" class="form-label">E-mail*</label>
+
+                <input type="text" formControlName="email" class="form-control" [ngClass]="{
+                  'is-invalid': subAccountFormSubmitted && saf.email.errors
+                }" id="email" />
+
+                <div *ngIf="subAccountFormSubmitted && saf.email.errors" class="invalid-feedback">
+                  <div *ngIf="saf.email.errors.incorrect">{{saf.email.errors.mes}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <button class="btn-save btn btn-primary btn-sm" (click)="saveSubAccount()" type="button">
+          Lưu
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
